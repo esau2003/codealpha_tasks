@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Products | Pearl Market Admin</title>
+<link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+<link href="/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+<link href="/vendor/icons/bootstrap-icons.min.css" rel="stylesheet">
+<link href="/css/style.css" rel="stylesheet">
+</head>
+<body data-admin="true">
+<main class="container py-4">
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <h1 class="h3 mb-0">Products</h1><button class="btn btn-primary" id="add-product"><i class="bi bi-plus-lg me-1"></i>Add product</button></div>
+<div class="panel p-0"><div id="table"><div class="skeleton skeleton-card"></div></div></div>
+<div class="mt-3" id="pagination"></div>
+
+<div class="modal fade" id="product-modal" tabindex="-1" aria-labelledby="product-modal-title" aria-hidden="true"><div class="modal-dialog modal-lg modal-dialog-scrollable"><div class="modal-content">
+  <form id="product-form" novalidate>
+  <div class="modal-header"><h2 class="modal-title h5" id="product-modal-title">Add product</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+  <div class="modal-body">
+    <div class="alert alert-danger d-none" role="alert" data-form-error></div>
+    <div class="row g-3">
+      <div class="col-md-8"><label class="form-label" for="name">Name</label><input class="form-control" id="name" name="name" required maxlength="150"></div>
+      <div class="col-md-4"><label class="form-label" for="category_id">Category</label><select class="form-select" id="category_id" name="category_id"><option value="">Uncategorised</option></select></div>
+      <div class="col-12"><label class="form-label" for="description">Description</label><textarea class="form-control" id="description" name="description" rows="3" required maxlength="2000"></textarea></div>
+      <div class="col-6"><label class="form-label" for="price">Price (UGX)</label><input class="form-control" id="price" name="price" type="number" min="0" step="1" required></div>
+      <div class="col-6"><label class="form-label" for="stock">Stock quantity</label><input class="form-control" id="stock" name="stock" type="number" min="0" step="1" required></div>
+      <div class="col-6"><div class="form-check form-switch"><input class="form-check-input" type="checkbox" id="is_available" name="is_available" checked><label class="form-check-label" for="is_available">Available in store</label></div></div>
+      <div class="col-6"><div class="form-check form-switch"><input class="form-check-input" type="checkbox" id="is_featured" name="is_featured"><label class="form-check-label" for="is_featured">Featured on home page</label></div></div>
+      <div class="col-12"><label class="form-label" for="image">Product image <span class="text-muted">(JPG, PNG or WebP, max 2MB)</span></label>
+        <div class="d-flex align-items-center gap-3"><img id="image-preview" class="table-thumb d-none" alt="Current product image"><input class="form-control" id="image" name="image" type="file" accept="image/jpeg,image/png,image/webp"></div></div>
+    </div></div>
+  <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-primary" id="save-product">Save product</button></div>
+  </form></div></div></div>
+</main>
+<script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script type="module" src="/js/admin-products.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" role="img" aria-label="Electronics">
+  <rect width="600" height="450" fill="#dcecec"/>
+  <circle cx="300" cy="225" r="170" fill="#c5dfde"/>
+  <ellipse cx="300" cy="380" rx="190" ry="24" fill="#0a4343" opacity=".12"/>
+  <path d="M155 245a145 145 0 0 1 290 0" fill="none" stroke="#0a4343" stroke-width="28" stroke-linecap="round"/>
+  <rect x="120" y="220" width="82" height="150" rx="38" fill="#0f5c5c"/>
+  <rect x="398" y="220" width="82" height="150" rx="38" fill="#0f5c5c"/>
+  <rect x="137" y="250" width="22" height="88" rx="11" fill="#e8a33d"/>
+  <rect x="441" y="250" width="22" height="88" rx="11" fill="#e8a33d"/>
+  <rect x="262" y="160" width="76" height="76" rx="38" fill="#fff" opacity=".9"/>
+  <circle cx="300" cy="198" r="16" fill="#0f5c5c"/>
+</svg>

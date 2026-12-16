@@ -1,0 +1,70 @@
+DATABASE EVIDENCE - generated 2026-11-22 from the running application database
+Engine: 10.11.14-MariaDB-0ubuntu0.24.04.1 (MySQL-compatible), database: codealpha_store
+Data shown is the demo seed data plus one demo order placed through the UI (customer@shop.test).
+
+== SHOW TABLES ==
++---------------------------+
+| Tables_in_codealpha_store |
++---------------------------+
+| cart_items                |
+| carts                     |
+| categories                |
+| order_items               |
+| orders                    |
+| products                  |
+| sessions                  |
+| users                     |
++---------------------------+
+
+== Row counts ==
++-------------+-------+
+| tbl         | rows_ |
++-------------+-------+
+| users       |     2 |
+| categories  |     4 |
+| products    |    16 |
+| carts       |     1 |
+| cart_items  |     0 |
+| orders      |     1 |
+| order_items |     1 |
++-------------+-------+
+
+== Passwords are stored as bcrypt hashes (first 7 chars + length only) ==
++--------------------+----------+-------------+----------+
+| email              | role     | hash_prefix | hash_len |
++--------------------+----------+-------------+----------+
+| admin@shop.test    | admin    | $2b$10$     |       60 |
+| customer@shop.test | customer | $2b$10$     |       60 |
++--------------------+----------+-------------+----------+
+
+== Order saved by checkout (price/name snapshot in order_items) ==
++----+---------+----------+---------------+-------+
+| id | status  | subtotal | shipping_cost | total |
++----+---------+----------+---------------+-------+
+|  1 | pending |    64000 |         10000 | 74000 |
++----+---------+----------+---------------+-------+
++----------+-----------------------------+------------+----------+------------+
+| order_id | product_name                | unit_price | quantity | line_total |
++----------+-----------------------------+------------+----------+------------+
+|        1 | Ugandan Arabica Coffee 500g |      32000 |        2 |      64000 |
++----------+-----------------------------+------------+----------+------------+
+
+== Stock was reduced by that order (Ugandan Arabica Coffee: seed stock 100) ==
++----+-----------------------------+-------+
+| id | name                        | stock |
++----+-----------------------------+-------+
+| 13 | Ugandan Arabica Coffee 500g |    98 |
++----+-----------------------------+-------+
+
+== Foreign keys ==
++-------------+-------------+-----------------------+
+| TABLE_NAME  | COLUMN_NAME | REFERENCED_TABLE_NAME |
++-------------+-------------+-----------------------+
+| carts       | user_id     | users                 |
+| cart_items  | cart_id     | carts                 |
+| cart_items  | product_id  | products              |
+| orders      | user_id     | users                 |
+| products    | category_id | categories            |
+| order_items | order_id    | orders                |
+| order_items | product_id  | products              |
++-------------+-------------+-----------------------+

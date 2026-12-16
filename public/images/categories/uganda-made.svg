@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" role="img" aria-label="Uganda made">
+  <rect width="600" height="450" fill="#e5edcf"/>
+  <circle cx="300" cy="225" r="180" fill="#d2dfaa"/>
+  <ellipse cx="300" cy="382" rx="210" ry="22" fill="#55713a" opacity=".12"/>
+  <path d="M150 235c20 95 65 145 150 145s130-50 150-145z" fill="#c98a42"/>
+  <path d="M160 235c70 28 210 28 280 0" fill="none" stroke="#7a4d24" stroke-width="18"/>
+  <path d="M205 250l45 100M395 250l-45 100M300 250v118" fill="none" stroke="#8f5b29" stroke-width="10" opacity=".85"/>
+  <path d="M250 130h100l18 105H232z" fill="#0f5c5c"/>
+  <path d="M250 130l25-48h50l25 48z" fill="#0a4343"/>
+  <ellipse cx="300" cy="185" rx="34" ry="45" fill="#f2e8d6"/>
+</svg>

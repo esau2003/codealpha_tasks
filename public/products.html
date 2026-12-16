@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop | Pearl Market</title>
+<link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+<link href="/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+<link href="/vendor/icons/bootstrap-icons.min.css" rel="stylesheet">
+<link href="/css/style.css" rel="stylesheet">
+</head>
+<body>
+<main class="container py-4 py-lg-5">
+<h1 class="h2 mb-3">Shop all products</h1>
+<form id="filters" class="filter-bar row g-2 align-items-end mb-4">
+  <div class="col-12 col-md-5"><label class="form-label small mb-1" for="search">Search</label>
+    <input class="form-control" id="search" type="search" placeholder="Search by name or description" maxlength="100"></div>
+  <div class="col-6 col-md-3"><label class="form-label small mb-1" for="category">Category</label>
+    <select class="form-select" id="category"><option value="">All categories</option></select></div>
+  <div class="col-6 col-md-2"><label class="form-label small mb-1" for="sort">Sort by</label>
+    <select class="form-select" id="sort"><option value="newest">Newest</option><option value="price_asc">Price: low to high</option>
+      <option value="price_desc">Price: high to low</option><option value="name">Name A-Z</option></select></div>
+  <div class="col-12 col-md-2 d-flex gap-2"><button class="btn btn-primary flex-fill" type="submit">Apply</button>
+    <button class="btn btn-outline-secondary" type="button" id="clear-filters" aria-label="Clear filters"><i class="bi bi-x-lg"></i></button></div>
+</form>
+<p class="text-muted" id="results-count" aria-live="polite">&nbsp;</p>
+<div class="row g-3" id="grid"></div>
+<div class="mt-4" id="pagination"></div>
+</main>
+<script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script type="module" src="/js/products.js"></script>
+</body>
+</html>

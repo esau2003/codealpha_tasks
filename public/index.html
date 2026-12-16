@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home | Pearl Market</title>
+<link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+<link href="/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+<link href="/vendor/icons/bootstrap-icons.min.css" rel="stylesheet">
+<link href="/css/style.css" rel="stylesheet">
+</head>
+<body>
+<main class="container py-4 py-lg-5">
+<section class="hero p-4 p-lg-5 mb-2"><div class="row align-items-center g-4">
+  <div class="col-lg-6">
+    <span class="badge text-bg-warning mb-3">Delivering across Kampala</span>
+    <h1 class="mb-3">Quality everyday goods, curated for Uganda.</h1>
+    <p class="lead mb-4">Electronics, home essentials, fashion and locally made treasures at honest prices in UGX.</p>
+    <a class="btn btn-accent btn-lg me-2" href="/products.html">Shop now</a>
+    <a class="btn btn-outline-light btn-lg" href="/products.html?category=4">Uganda Made</a>
+  </div>
+  <div class="col-lg-6"><div class="hero-art" aria-hidden="true">
+    <img src="/images/products/arabica-coffee.svg" alt=""><img src="/images/products/wireless-headphones.svg" alt="">
+    <img src="/images/products/canvas-backpack.svg" alt=""><img src="/images/products/cookware-set.svg" alt=""></div></div>
+</div></section>
+
+<div class="section-title"><h2>Shop by category</h2></div>
+<div class="row g-3" id="categories"><div class="col-6 col-md-3"><div class="skeleton skeleton-card"></div></div></div>
+
+<div class="section-title"><h2>Featured products</h2><a href="/products.html">View all</a></div>
+<div class="row g-3" id="featured"></div>
+
+<section class="promo p-4 p-lg-5 my-5"><div class="row align-items-center g-3">
+  <div class="col-md-8"><h2 class="mb-2">Support Ugandan makers</h2>
+    <p class="mb-0 text-muted">Single-origin coffee, raw honey, bark cloth and handwoven baskets from local producers, all in one place.</p></div>
+  <div class="col-md-4 text-md-end"><a class="btn btn-primary btn-lg" href="/products.html?category=4">Browse Uganda Made</a></div>
+</div></section>
+
+<div class="section-title"><h2>New arrivals</h2><a href="/products.html?sort=newest">See more</a></div>
+<div class="row g-3" id="new-arrivals"></div>
+</main>
+<script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script type="module" src="/js/home.js"></script>
+</body>
+</html>
