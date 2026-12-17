@@ -1,0 +1,75 @@
+DATABASE EVIDENCE - generated 2026-11-23 from the running application database
+Engine: 10.11.14-MariaDB-0ubuntu0.24.04.1 (MySQL-compatible), database: codealpha_pm
+Data shown is the demo seed data (the automated tests clean up after themselves).
+
+== SHOW TABLES ==
++------------------------+
+| Tables_in_codealpha_pm |
++------------------------+
+| project_members        |
+| projects               |
+| sessions               |
+| tasks                  |
+| users                  |
++------------------------+
+
+== Row counts ==
++-----------------+-----------+
+| tbl             | row_count |
++-----------------+-----------+
+| users           |         3 |
+| projects        |         3 |
+| project_members |         6 |
+| tasks           |        13 |
++-----------------+-----------+
+
+== Passwords are bcrypt hashes (prefix and length only) ==
++----------------------+-------------+----------+
+| email                | hash_prefix | hash_len |
++----------------------+-------------+----------+
+| grace@teamtrack.test | $2b$10$     |       60 |
+| brian@teamtrack.test | $2b$10$     |       60 |
+| sarah@teamtrack.test | $2b$10$     |       60 |
++----------------------+-------------+----------+
+
+== Projects and their owners ==
++----+------------------------+---------+------------+--------------+
+| id | name                   | status  | deadline   | owner        |
++----+------------------------+---------+------------+--------------+
+|  1 | Website Redesign       | active  | 2026-12-23 | Grace Nakato |
+|  3 | Office Network Upgrade | on_hold | NULL       | Grace Nakato |
+|  2 | Mobile App Launch      | active  | 2026-12-07 | Brian Okello |
++----+------------------------+---------+------------+--------------+
+
+== Team membership ==
++------------+----------------+--------+
+| project_id | name           | role   |
++------------+----------------+--------+
+|          1 | Grace Nakato   | owner  |
+|          1 | Brian Okello   | member |
+|          1 | Sarah Namukasa | member |
+|          2 | Brian Okello   | owner  |
+|          2 | Grace Nakato   | member |
+|          3 | Grace Nakato   | owner  |
++------------+----------------+--------+
+
+== Task progress per project (computed by the dashboard queries) ==
++------------+-------+-----------+-------------+---------+---------+
+| project_id | total | completed | in_progress | pending | overdue |
++------------+-------+-----------+-------------+---------+---------+
+|          1 |     7 |         2 |           2 |       3 |       1 |
+|          2 |     4 |         1 |           1 |       2 |       0 |
+|          3 |     2 |         1 |           0 |       1 |       0 |
++------------+-------+-----------+-------------+---------+---------+
+
+== Foreign keys ==
++-----------------+-------------+-----------------------+
+| TABLE_NAME      | COLUMN_NAME | REFERENCED_TABLE_NAME |
++-----------------+-------------+-----------------------+
+| project_members | project_id  | projects              |
+| project_members | user_id     | users                 |
+| tasks           | assignee_id | users                 |
+| tasks           | created_by  | users                 |
+| tasks           | project_id  | projects              |
+| projects        | owner_id    | users                 |
++-----------------+-------------+-----------------------+

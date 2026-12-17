@@ -3,10 +3,10 @@ import { ready } from './layout.js';
 import { productCard, emptyState, skeletonCards, esc } from './ui.js';
 
 const CATEGORY_IMAGES = {
-  electronics: '/images/categories/electronics.svg',
-  'home-kitchen': '/images/categories/home-kitchen.svg',
-  fashion: '/images/categories/fashion.svg',
-  'uganda-made': '/images/categories/uganda-made.svg'
+  electronics: 'https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=700&q=85',
+  'home-kitchen': 'https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=700&q=85',
+  fashion: 'https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=700&q=85',
+  'uganda-made': 'https://images.unsplash.com/photo-1527631746610-bca00a040d60?auto=format&fit=crop&w=700&q=85'
 };
 
 const featured = document.getElementById('featured');

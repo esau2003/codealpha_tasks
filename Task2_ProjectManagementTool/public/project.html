@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project | TeamTrack</title>
+<link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+<link href="/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+<link href="/vendor/icons/bootstrap-icons.min.css" rel="stylesheet">
+<link href="/css/style.css" rel="stylesheet">
+</head>
+<body data-auth="required">
+<main class="container py-4 py-lg-5">
+<div id="project-header"><div class="skeleton"></div></div>
+<div class="row g-3 my-3" id="project-stats"></div>
+<ul class="nav nav-tabs mb-3" role="tablist">
+  <li class="nav-item" role="presentation"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tab-tasks" type="button" role="tab">Tasks</button></li>
+  <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-team" type="button" role="tab">Team</button></li>
+</ul>
+<div class="tab-content">
+  <div class="tab-pane fade show active" id="tab-tasks" role="tabpanel">
+    <div class="d-flex justify-content-between align-items-center mb-2"><h2 class="h5 mb-0">Tasks</h2><button class="btn btn-primary btn-sm" id="add-task"><i class="bi bi-plus-lg me-1"></i>Add task</button></div>
+    <form class="filter-bar row g-2 mt-1" id="task-filters" role="search">
+      <div class="col-md-4"><label class="visually-hidden" for="f-search">Search tasks</label><input class="form-control" id="f-search" type="search" placeholder="Search tasks" maxlength="100"></div>
+      <div class="col-6 col-md-2"><label class="visually-hidden" for="f-status">Status</label><select class="form-select" id="f-status"><option value="">Any status</option><option value="pending">Pending</option><option value="in_progress">In progress</option><option value="completed">Completed</option></select></div>
+      <div class="col-6 col-md-2"><label class="visually-hidden" for="f-priority">Priority</label><select class="form-select" id="f-priority"><option value="">Any priority</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select></div>
+      <div class="col-6 col-md-2"><label class="visually-hidden" for="f-assignee">Assignee</label><select class="form-select" id="f-assignee"><option value="">Anyone</option><option value="me">Assigned to me</option><option value="unassigned">Unassigned</option></select></div>
+      <div class="col-6 col-md-2"><label class="visually-hidden" for="f-sort">Sort</label><select class="form-select" id="f-sort"><option value="due">Sort: deadline</option><option value="priority">Sort: priority</option><option value="status">Sort: status</option><option value="newest">Sort: newest</option></select></div>
+      <div class="col-12 d-flex justify-content-between align-items-center"><div class="form-check"><input class="form-check-input" type="checkbox" id="f-overdue"><label class="form-check-label" for="f-overdue">Overdue only</label></div>
+        <button class="btn btn-link btn-sm p-0" type="button" id="clear-filters">Clear filters</button></div>
+    </form>
+    <div id="tasks"><div class="skeleton"></div></div>
+  </div>
+  <div class="tab-pane fade" id="tab-team" role="tabpanel">
+    <div class="row g-4"><div class="col-lg-8"><div class="panel"><h2 class="h5 mb-3">Team members</h2><div id="members"></div></div></div>
+      <div class="col-lg-4 d-none" id="add-member-card"><form class="panel" id="member-form" novalidate><h2 class="h5 mb-2">Add a member</h2>
+        <p class="text-muted small">They need a TeamTrack account. Enter the email they registered with.</p>
+        <div class="alert alert-danger d-none" role="alert" data-form-error></div>
+        <label class="visually-hidden" for="member-email">Member email</label><input class="form-control mb-3" id="member-email" name="email" type="email" placeholder="name@example.com" required>
+        <button class="btn btn-primary w-100" type="submit">Add to project</button></form></div></div>
+  </div>
+</div>
+
+<div class="modal fade" id="task-modal" tabindex="-1" aria-labelledby="task-modal-title" aria-hidden="true"><div class="modal-dialog modal-lg modal-dialog-scrollable"><div class="modal-content">
+  <form id="task-form" novalidate>
+  <div class="modal-header"><h2 class="modal-title h5" id="task-modal-title">Add task</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+  <div class="modal-body">
+    <div class="alert alert-danger d-none" role="alert" data-form-error></div>
+    <div class="row g-3">
+      <div class="col-12"><label class="form-label" for="title">Title</label><input class="form-control" id="title" name="title" required maxlength="150"></div>
+      <div class="col-12"><label class="form-label" for="description">Description <span class="text-muted">(optional)</span></label><textarea class="form-control" id="description" name="description" rows="3" maxlength="2000"></textarea></div>
+      <div class="col-6 col-md-3"><label class="form-label" for="priority">Priority</label><select class="form-select" id="priority" name="priority"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option></select></div>
+      <div class="col-6 col-md-3"><label class="form-label" for="status">Status</label><select class="form-select" id="status" name="status"><option value="pending">Pending</option><option value="in_progress">In progress</option><option value="completed">Completed</option></select></div>
+      <div class="col-6 col-md-3"><label class="form-label" for="due_date">Deadline</label><input class="form-control" id="due_date" name="due_date" type="date"></div>
+      <div class="col-6 col-md-3"><label class="form-label" for="assignee_id">Assign to</label><select class="form-select" id="assignee_id" name="assignee_id"><option value="">Unassigned</option></select></div>
+    </div></div>
+  <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-primary" id="save-task">Save task</button></div>
+  </form></div></div></div>
+
+<div class="modal fade" id="project-modal" tabindex="-1" aria-labelledby="project-modal-title" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+  <form id="project-form" novalidate>
+  <div class="modal-header"><h2 class="modal-title h5" id="project-modal-title">Edit project</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+  <div class="modal-body">
+    <div class="alert alert-danger d-none" role="alert" data-form-error></div>
+    <div class="mb-3"><label class="form-label" for="pname">Project name</label><input class="form-control" id="pname" name="name" required maxlength="100"></div>
+    <div class="mb-3"><label class="form-label" for="pdescription">Description</label><textarea class="form-control" id="pdescription" name="description" rows="3" maxlength="1000"></textarea></div>
+    <div class="row g-3"><div class="col-6"><label class="form-label" for="pstatus">Status</label><select class="form-select" id="pstatus" name="status"><option value="active">Active</option><option value="on_hold">On hold</option><option value="completed">Completed</option></select></div>
+      <div class="col-6"><label class="form-label" for="pdeadline">Deadline</label><input class="form-control" id="pdeadline" name="deadline" type="date"></div></div>
+  </div>
+  <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-primary" id="save-project">Save changes</button></div>
+  </form></div></div></div>
+</main>
+<script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script type="module" src="/js/project.js"></script>
+</body>
+</html>

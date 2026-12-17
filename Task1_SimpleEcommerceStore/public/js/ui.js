@@ -39,7 +39,27 @@ export const skeletonCards = (n = 8) =>
 
 export const statusBadge = (s) => `<span class="status status-${esc(s)}">${esc(s)}</span>`;
 
-export const productImage = (p) => esc(p.image_url || '/images/favicon.svg');
+const LIVE_PRODUCT_IMAGES = {
+  '/images/products/wireless-headphones.svg': 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=85',
+  '/images/products/power-bank-10000.svg': 'https://images.unsplash.com/photo-1587033411391-5d9e51cce126?auto=format&fit=crop&w=900&q=85',
+  '/images/products/smart-watch.svg': 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=85',
+  '/images/products/bluetooth-speaker.svg': 'https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=900&q=85',
+  '/images/products/cookware-set.svg': 'https://images.unsplash.com/photo-1584990347449-a85f3a0e6f5a?auto=format&fit=crop&w=900&q=85',
+  '/images/products/electric-kettle.svg': 'https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=900&q=85',
+  '/images/products/bed-sheet-set.svg': 'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=900&q=85',
+  '/images/products/water-bottle.svg': 'https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=900&q=85',
+  '/images/products/canvas-backpack.svg': 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85',
+  '/images/products/running-sneakers.svg': 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85',
+  '/images/products/kitenge-dress.svg': 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=900&q=85',
+  '/images/products/leather-belt.svg': 'https://images.unsplash.com/photo-1624222247344-550fb60583dc?auto=format&fit=crop&w=900&q=85',
+  '/images/products/arabica-coffee.svg': 'https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=900&q=85',
+  '/images/products/raffia-basket.svg': 'https://images.unsplash.com/photo-1595853035070-59a39fe84de3?auto=format&fit=crop&w=900&q=85',
+  '/images/products/pure-honey.svg': 'https://images.unsplash.com/photo-1587049352846-4a222e784d38?auto=format&fit=crop&w=900&q=85',
+  '/images/products/bark-cloth-cushion.svg': 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=900&q=85'
+};
+
+export const productImage = (p) =>
+  esc(LIVE_PRODUCT_IMAGES[p.image_url] || p.image_url || '/images/favicon.svg');
 
 export function productCard(p) {
   const out = !p.in_stock;
